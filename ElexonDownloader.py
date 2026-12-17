@@ -56,10 +56,3 @@ class ElexonDownloader:
             raise ElexonAPIError.ElexonAPIError("HTTP Request returned Error with query parameters.") from exc
         if response_code in ElexonAPIError.retry_statuses:
             raise ElexonAPIError.ElexonAPIError(f"Retried 10 times, but each failed. Met with {response_code} the final time.") from exc
-
-import pandas as pd
-if __name__ == '__main__':
-    ed = ElexonDownloader()
-    json = ed.get_data('datasets/MID', args={'from':'2026-01-01T00:00Z', 'to':'2026-01-03T23:59Z'})
-
-    print(pd.DataFrame.from_records(json['data']))
