@@ -5,14 +5,14 @@ from urllib3.util import Retry
 
 class ElexonDownloader:
     BASE_URL = 'https://data.elexon.co.uk/bmrs/api/v1/'
-    retry_policy = Retry(total=10, allowed_methods=['GET'], status_forcelist=ElexonAPIError.retry_statuses)
+    retry_policy = Retry(total=10, backoff_factor=0.1, allowed_methods=['GET'], status_forcelist=ElexonAPIError.retry_statuses)
 
     def __init__(self):
         self.session = requests.Session()
         self.session.mount(self.BASE_URL, HTTPAdapter(max_retries=self.retry_policy))
 
     def __repr__(self):
-        return f'ElexonDownloader for {self.full_url}'
+        return f'ElexonDownloader for {self.BASE_URL}'
 
     def __enter__(self):
         return self
@@ -21,10 +21,12 @@ class ElexonDownloader:
         self.session.close()
 
 
-    def get_data(self, request_url, args={}):
-        self.full_url = self.BASE_URL + request_url
+    def get_data(self, request_url, args=None):
+        if args is None:
+            args = {}
+        full_url = self.BASE_URL + request_url
         args = self.check_args_and_add_defaults(args)
-        response = self.request_data_from_session(args)
+        response = self.request_data_from_session(args, full_url)
         output = self.get_data_from_response(response, args)
         return output
     
@@ -34,12 +36,12 @@ class ElexonDownloader:
             args['format'] = 'json'
         return args
 
-    def request_data_from_session(self, args):
+    def request_data_from_session(self, args, full_url):
         try:
-            response = self.session.get(self.full_url, params=args, timeout=1)
+            response = self.session.get(full_url, params=args, timeout=1)
             response.raise_for_status()
-        except requests.exceptions.HTTPError as exc:
-            self.error_handle(exc)
+        except (requests.exceptions.HTTPError, requests.exceptions.RetryError) as exc:
+            ElexonAPIError.error_handle(exc, self.retry_policy.total)
         return response
 
     def get_data_from_response(self, response, args):
@@ -50,9 +52,7 @@ class ElexonDownloader:
         if not isinstance(args, dict):
             raise TypeError(f'Args must be a dict, was given a {type(args)}.')
 
-    def error_handle(self, exc):
-        response_code = exc.response.status_code
-        if response_code == ElexonAPIError.QUERY_PARAMETERS_ERROR_CODE:
-            raise ElexonAPIError.ElexonAPIError("HTTP Request returned Error with query parameters.") from exc
-        if response_code in ElexonAPIError.retry_statuses:
-            raise ElexonAPIError.ElexonAPIError(f"Retried 10 times, but each failed. Met with {response_code} the final time.") from exc
+    def error_handle(self, exc, retries):
+        status_code = exc.response.status_code
+        error_message = ElexonAPIError.create_error_message(status_code, retries)
+        raise ElexonAPIError.ElexonAPIError(error_message) from exc
