@@ -1,7 +1,8 @@
 import requests
 from requests.adapters import HTTPAdapter
-from elexonAPIError import ElexonAPIError, retry_codes, create_error_message
 from urllib3.util import Retry
+
+from elexon_api_error import ElexonAPIError, retry_codes, create_error_message
 
 class ElexonDownloader:
     BASE_URL = 'https://data.elexon.co.uk/bmrs/api/v1/'
@@ -19,7 +20,6 @@ class ElexonDownloader:
 
     def __exit__(self, exc_type, exc_value, exc_tb):
         self.session.close()
-
 
     def get_data(self, request_url, args=None):
         if args is None:
