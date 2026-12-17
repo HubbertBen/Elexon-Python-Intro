@@ -1,11 +1,11 @@
 import requests
 from requests.adapters import HTTPAdapter
-import ElexonAPIError
+from elexonAPIError import ElexonAPIError, retry_codes
 from urllib3.util import Retry
 
 class ElexonDownloader:
     BASE_URL = 'https://data.elexon.co.uk/bmrs/api/v1/'
-    retry_policy = Retry(total=10, backoff_factor=0.1, allowed_methods=['GET'], status_forcelist=ElexonAPIError.retry_statuses)
+    retry_policy = Retry(total=10, backoff_factor=0.1, allowed_methods=['GET'], status_forcelist=retry_codes)
 
     def __init__(self):
         self.session = requests.Session()
@@ -55,4 +55,4 @@ class ElexonDownloader:
     def error_handle(self, exc, retries):
         status_code = exc.response.status_code
         error_message = ElexonAPIError.create_error_message(status_code, retries)
-        raise ElexonAPIError.ElexonAPIError(error_message) from exc
+        raise ElexonAPIError(error_message) from exc
