@@ -1,6 +1,6 @@
 import requests
 from requests.adapters import HTTPAdapter
-from elexonAPIError import ElexonAPIError, retry_codes
+from elexonAPIError import ElexonAPIError, retry_codes, create_error_message
 from urllib3.util import Retry
 
 class ElexonDownloader:
@@ -40,8 +40,10 @@ class ElexonDownloader:
         try:
             response = self.session.get(full_url, params=args, timeout=1)
             response.raise_for_status()
-        except (requests.exceptions.HTTPError, requests.exceptions.RetryError) as exc:
-            ElexonAPIError.error_handle(exc, self.retry_policy.total)
+        except requests.exceptions.HTTPError as exc:
+            self.error_handle(exc, self.retry_policy.total)
+        except requests.exceptions.RetryError as exc:
+            pass
         return response
 
     def get_data_from_response(self, response, args):
@@ -54,5 +56,5 @@ class ElexonDownloader:
 
     def error_handle(self, exc, retries):
         status_code = exc.response.status_code
-        error_message = ElexonAPIError.create_error_message(status_code, retries)
+        error_message = create_error_message(status_code, retries)
         raise ElexonAPIError(error_message) from exc
