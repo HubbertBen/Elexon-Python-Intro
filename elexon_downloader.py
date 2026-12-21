@@ -6,7 +6,13 @@ from elexon_api_error import ElexonAPIError, retry_codes, create_error_message
 
 class ElexonDownloader:
     BASE_URL = 'https://data.elexon.co.uk/bmrs/api/v1/'
-    retry_policy = Retry(total=10, backoff_factor=0.1, allowed_methods=['GET'], status_forcelist=retry_codes)
+    retry_policy = Retry(
+        total=10, 
+        backoff_factor=0.1, 
+        allowed_methods=['GET'], 
+        status_forcelist=retry_codes,
+        raise_on_status=False
+    )
 
     def __init__(self):
         self.session = requests.Session()
@@ -42,8 +48,6 @@ class ElexonDownloader:
             response.raise_for_status()
         except requests.exceptions.HTTPError as exc:
             self.error_handle(exc, self.retry_policy.total)
-        except requests.exceptions.RetryError as exc:
-            pass
         return response
 
     def get_data_from_response(self, response, args):
