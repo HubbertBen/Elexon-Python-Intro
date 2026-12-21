@@ -31,16 +31,17 @@ class ElexonDownloader:
         if args is None:
             args = {}
         full_url = self.BASE_URL + request_url
-        args = self.check_args_and_add_defaults(args)
-        response = self.request_data_from_session(args, full_url)
-        output = self.get_data_from_response(response, args)
+        new_args = self.check_args_and_add_defaults(args)
+        response = self.request_data_from_session(new_args, full_url)
+        output = self.get_data_from_response(response, new_args)
         return output
     
     def check_args_and_add_defaults(self, args):
         self.check_args_is_a_dict(args)
-        if 'format' not in args:
-            args['format'] = 'json'
-        return args
+        new_args = args.copy()
+        if 'format' not in new_args:
+            new_args['format'] = 'json'
+        return new_args
 
     def request_data_from_session(self, args, full_url):
         try:
