@@ -1,4 +1,4 @@
-from ElexonDataFrame import ElexonDataFrame
+from elexon_dataframe import ElexonDataFrame
 import pandas as pd
 
 class ElexonMIDDataFrame(ElexonDataFrame):
