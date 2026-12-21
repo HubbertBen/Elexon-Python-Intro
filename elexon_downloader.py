@@ -7,9 +7,9 @@ from elexon_api_error import ElexonAPIError, retry_codes, create_error_message
 class ElexonDownloader:
     BASE_URL = 'https://data.elexon.co.uk/bmrs/api/v1/'
     retry_policy = Retry(
-        total=10, 
-        backoff_factor=0.1, 
-        allowed_methods=['GET'], 
+        total=5,
+        backoff_factor=0.1,
+        allowed_methods=['GET'],
         status_forcelist=retry_codes,
         raise_on_status=False
     )
