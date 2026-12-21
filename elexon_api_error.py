@@ -9,7 +9,7 @@ def create_error_message(status_code, retries):
         HTTPStatus.TOO_MANY_REQUESTS: retry_message,
         HTTPStatus.INTERNAL_SERVER_ERROR: retry_message
     }
-    return status_code_to_error_message_dict.get(status_code, "HTTP request failed.")
+    return status_code_to_error_message_dict.get(status_code, f"HTTP request failed, code {status_code}.")
 
 class ElexonAPIError(Exception):
     pass

@@ -6,7 +6,13 @@ from elexon_api_error import ElexonAPIError, retry_codes, create_error_message
 
 class ElexonDownloader:
     BASE_URL = 'https://data.elexon.co.uk/bmrs/api/v1/'
-    retry_policy = Retry(total=10, backoff_factor=0.1, allowed_methods=['GET'], status_forcelist=retry_codes)
+    retry_policy = Retry(
+        total=5,
+        backoff_factor=0.1,
+        allowed_methods=['GET'],
+        status_forcelist=retry_codes,
+        raise_on_status=False
+    )
 
     def __init__(self):
         self.session = requests.Session()
@@ -25,16 +31,17 @@ class ElexonDownloader:
         if args is None:
             args = {}
         full_url = self.BASE_URL + request_url
-        args = self.check_args_and_add_defaults(args)
-        response = self.request_data_from_session(args, full_url)
-        output = self.get_data_from_response(response, args)
+        new_args = self.check_args_and_add_defaults(args)
+        response = self.request_data_from_session(new_args, full_url)
+        output = self.get_data_from_response(response, new_args)
         return output
     
     def check_args_and_add_defaults(self, args):
         self.check_args_is_a_dict(args)
-        if 'format' not in args:
-            args['format'] = 'json'
-        return args
+        new_args = args.copy()
+        if 'format' not in new_args:
+            new_args['format'] = 'json'
+        return new_args
 
     def request_data_from_session(self, args, full_url):
         try:
@@ -42,8 +49,6 @@ class ElexonDownloader:
             response.raise_for_status()
         except requests.exceptions.HTTPError as exc:
             self.error_handle(exc, self.retry_policy.total)
-        except requests.exceptions.RetryError as exc:
-            pass
         return response
 
     def get_data_from_response(self, response, args):
