@@ -20,6 +20,8 @@ class ElexonSaver:
             date_series = pd.to_datetime(df['startTime']).dt.date
             min_date = str(date_series.min()).replace('-', '')
             max_date = str(date_series.max()).replace('-', '')
-            filename += '-' + min_date + '-' + max_date
-        filepath = self.output_dir / filename + '.csv'
+            filename += '-' + min_date + '-' + max_date + '.csv'
+        else:
+            filename += '.csv'
+        filepath = self.output_dir / filename 
         return filepath
