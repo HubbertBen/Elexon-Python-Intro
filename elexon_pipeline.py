@@ -31,8 +31,7 @@ def verify_from_and_to(from_date, to_date):
     if bool(from_date) != bool(to_date):
         raise ValueError("You need to set either both from and to in --request-args, or neither.")
 
-if __name__ == '__main__':
-
+def main():
     args = parse_args()
     request_url, request_args, save = verify_and_return_args(args)
 
@@ -42,3 +41,6 @@ if __name__ == '__main__':
     if save is not None:
         elexon_saver = ElexonSaver(save, request_url)
         elexon_saver.save(df)
+
+if __name__ == '__main__':
+    main()
