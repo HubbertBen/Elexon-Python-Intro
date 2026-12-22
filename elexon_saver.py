@@ -8,7 +8,7 @@ class ElexonSaver:
         self.request_url = request_url
 
     def save(self, df):
-        self.output_dir.mkdir(exist_ok=True)
+        self.output_dir.mkdir(exist_ok=True, parents=True)
         filepath = self.get_filepath(df)
         df.to_csv(filepath, index=False)
 
