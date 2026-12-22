@@ -1,3 +1,4 @@
+import pandas as pd
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util import Retry
@@ -53,7 +54,9 @@ class ElexonDownloader:
 
     def get_data_from_response(self, response, args):
         # TODO: do different things depending on args['format']
-        return response.json()
+        records = response.json()['data']
+        dataframe = pd.DataFrame.from_records(records)
+        return dataframe
 
     def check_args_is_a_dict(self, args):
         if not isinstance(args, dict):
