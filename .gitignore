@@ -225,3 +225,4 @@ __marimo__/
 # My own stuff
 scratch_space.py
 Output/
+.DS_Store
