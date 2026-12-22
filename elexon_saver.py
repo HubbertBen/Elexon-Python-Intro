@@ -15,4 +15,4 @@ class ElexonSaver:
         date_series = pd.to_datetime(df['startTime']).dt.date
         min_date = str(date_series.min()).replace('-', '')
         max_date = str(date_series.max()).replace('-', '')
-        return self.output_dir + '/' + request_type + '-' + min_date + '-' + max_date
+        return self.output_dir + '/' + request_type + '-' + min_date + '-' + max_date + '.csv'
