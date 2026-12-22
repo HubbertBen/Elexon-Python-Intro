@@ -7,21 +7,19 @@ def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument('--request-url', type=str)
     parser.add_argument('--request-args', type=json.loads)
-    parser.add_argument('--output-dir', type=str)
-    parser.add_argument('--save', action='store_true')
+    parser.add_argument('--save', nargs='?', const='Output', default=None)
     args = parser.parse_args()
     return args
 
 def verify_and_return_args(args):
     request_url = args.request_url
-    output_dir = args.output_dir
     request_args = args.request_args
     request_args = request_args if request_args is not None else {}
     save = args.save
 
     verify_args(request_args, request_url)
 
-    return request_url, output_dir, request_args, save
+    return request_url, request_args, save
 
 def verify_args(request_args, request_url):
     _from = request_args.get('from', None)
@@ -34,11 +32,11 @@ def verify_args(request_args, request_url):
 if __name__ == '__main__':
 
     args = parse_args()
-    request_url, output_dir, request_args, save = verify_and_return_args(args)
+    request_url, request_args, save = verify_and_return_args(args)
 
     with ElexonDownloader() as downloader:
         df = downloader.get_data(request_url, args=request_args)
 
-    if output_dir or save:
-        elexon_saver = ElexonSaver(output_dir, request_url)
+    if save is not None:
+        elexon_saver = ElexonSaver(save, request_url)
         elexon_saver.save(df)
