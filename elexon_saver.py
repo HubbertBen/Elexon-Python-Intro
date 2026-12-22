@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 
 class ElexonSaver:
@@ -6,6 +7,7 @@ class ElexonSaver:
         self.request_url = request_url
     
     def save(self, df):
+        os.makedirs(self.output_dir, exist_ok=True)
         filepath = self.get_filepath(df)
         df.to_csv(filepath)
     
