@@ -39,7 +39,7 @@ def main():
 
     with ElexonDownloader() as downloader:
         raw_data = downloader.get_data(request_url, args=request_args)
-    df = pd.from_records(raw_data)
+    df = pd.DataFrame.from_records(raw_data)
 
     if save is not None:
         elexon_saver = ElexonSaver(save, request_url)
