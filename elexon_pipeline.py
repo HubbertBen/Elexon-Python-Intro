@@ -21,7 +21,7 @@ def verify_and_return_args(args):
 
     verify_args(request_args, request_url)
 
-    return request_url, output_dir, request_args, request_args, save
+    return request_url, output_dir, request_args, save
 
 def verify_args(request_args, request_url):
     _from = request_args.get('from', None)
@@ -34,7 +34,7 @@ def verify_args(request_args, request_url):
 if __name__ == '__main__':
 
     args = parse_args()
-    request_url, output_dir, request_args, request_args, save = verify_and_return_args(args)
+    request_url, output_dir, request_args, save = verify_and_return_args(args)
 
     with ElexonDownloader() as downloader:
         df = downloader.get_data(request_url, args=request_args)
