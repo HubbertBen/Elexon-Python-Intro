@@ -28,7 +28,7 @@ def verify_and_return_args(args):
     return request_url, request_args, save
 
 def verify_from_and_to(from_date, to_date):
-        if bool(from_date) != bool(to_date):
+    if bool(from_date) != bool(to_date):
         raise ValueError("You need to set either both from and to in --request-args, or neither.")
 
 if __name__ == '__main__':
