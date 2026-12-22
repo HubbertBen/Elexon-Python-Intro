@@ -53,7 +53,7 @@ class ElexonDownloader:
 
     def get_data_from_response(self, response, args):
         # TODO: do different things depending on args['format']
-        return response.json()
+        return response.json()['data']
 
     def check_args_is_a_dict(self, args):
         if not isinstance(args, dict):
