@@ -23,15 +23,17 @@ def verify_and_return_args(args):
     verify_from_and_to(from_date, to_date)
 
     request_args = args.request_args
-    request_args['from'] = from_date
-    request_args['to'] = to_date
+    if 'from' not in request_args:
+        request_args['from'] = from_date
+    if 'to' not in request_args:
+        request_args['to'] = to_date
     save = args.save
 
     return request_url, request_args, save
 
 def verify_from_and_to(from_date, to_date):
     if bool(from_date) != bool(to_date):
-        raise ValueError("You need to set either both from and to in --request-args, or neither.")
+        raise ValueError("You need to set either both --from-date and --to-date, or neither.")
 
 def main():
     args = parse_args()
