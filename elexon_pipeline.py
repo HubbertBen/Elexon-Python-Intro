@@ -5,7 +5,7 @@ from elexon_saver import ElexonSaver
 
 def parse_args():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--request-url', type=str)
+    parser.add_argument('--request-url', type=str, required=True)
     parser.add_argument('--request-args', type=json.loads)
     parser.add_argument('--save', nargs='?', const='Output', default=None)
     args = parser.parse_args()
@@ -21,13 +21,11 @@ def verify_and_return_args(args):
 
     return request_url, request_args, save
 
-def verify_args(request_args, request_url):
+def verify_args(request_args):
     _from = request_args.get('from', None)
     _to = request_args.get('to', None)
     if (_from and not _to) or (not _from and _to):
         raise ValueError("You need to set either both from and to in --request-args, or neither.")
-    if not request_url:
-        raise ValueError("You must specify --request-url.")
 
 if __name__ == '__main__':
 
