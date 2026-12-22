@@ -1,6 +1,7 @@
 import argparse
 import datetime as dt
 import json
+import pandas as pd
 from elexon_downloader import ElexonDownloader
 from elexon_saver import ElexonSaver
 
@@ -36,7 +37,8 @@ def main():
     request_url, request_args, save = verify_and_return_args(args)
 
     with ElexonDownloader() as downloader:
-        df = downloader.get_data(request_url, args=request_args)
+        raw_data = downloader.get_data(request_url, args=request_args)
+    df = pd.from_records(raw_data)
 
     if save is not None:
         elexon_saver = ElexonSaver(save, request_url)
