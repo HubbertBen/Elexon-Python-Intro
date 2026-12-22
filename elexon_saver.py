@@ -1,10 +1,10 @@
-import os
-import pandas as pd
 from pathlib import Path
+
+import pandas as pd
 
 class ElexonSaver:
     def __init__(self, output_dir, request_url):
-        self.output_dir = Path(output_dir if output_dir else 'Output')
+        self.output_dir = Path(output_dir)
         self.request_url = request_url
 
     def save(self, df):
