@@ -13,8 +13,10 @@ class ElexonSaver:
     
     def get_filepath(self, df):
         request_type = self.request_url.replace('/', '-').upper()
-
-        date_series = pd.to_datetime(df['startTime']).dt.date
-        min_date = str(date_series.min()).replace('-', '')
-        max_date = str(date_series.max()).replace('-', '')
-        return self.output_dir + '/' + request_type + '-' + min_date + '-' + max_date + '.csv'
+        filepath = self.output_dir + '/' + request_type
+        if 'startTime' in df.columns:
+            date_series = pd.to_datetime(df['startTime']).dt.date
+            min_date = str(date_series.min()).replace('-', '')
+            max_date = str(date_series.max()).replace('-', '')
+            filepath += '-' + min_date + '-' + max_date
+        return filepath + '.csv'
