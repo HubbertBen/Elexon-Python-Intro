@@ -1,4 +1,4 @@
-from elexon_downloader import ElexonDownloader
+
 import pandas as pd
 
 class ElexonDataFrame:
