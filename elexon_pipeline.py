@@ -21,9 +21,9 @@ def verify_and_return_args(args):
     request_url = args.request_url
     from_date = args.from_date
     to_date = args.to_date
-    verify_from_and_to(from_date, to_date)
-
     request_args = args.request_args
+    verify_from_and_to(from_date, to_date, request_args)
+    
     if 'from' not in request_args:
         request_args['from'] = from_date
     if 'to' not in request_args:
@@ -32,7 +32,8 @@ def verify_and_return_args(args):
 
     return request_url, request_args, save
 
-def verify_from_and_to(from_date, to_date):
+def verify_from_and_to(from_date, to_date, request_args):
+    # TODO: do something if from is in from_date and also in request_args, and same for to_date.
     if bool(from_date) != bool(to_date):
         raise ValueError("You need to set either both --from-date and --to-date, or neither.")
 
