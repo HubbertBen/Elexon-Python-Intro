@@ -10,7 +10,7 @@ class ElexonSaver:
     def save(self, df):
         self.output_dir.mkdir(exist_ok=True)
         filepath = self.get_filepath(df)
-        df.to_csv(filepath)
+        df.to_csv(filepath, index=False)
 
     def get_filepath(self, df):
         request_type = self.request_url.replace('/', '-').upper()
