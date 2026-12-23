@@ -1,5 +1,6 @@
-from cleaner import Cleaner
 import pandas as pd
+
+from cleaner import Cleaner
 
 class MIDCleaner(Cleaner):
     def clean(self, df):
@@ -24,4 +25,4 @@ class MIDCleaner(Cleaner):
                 raise ValueError(f"For the startTime {startTime}, we saw {num_rows} rows but were expecting 1.")
 
     def sort_and_reindex(self, df):
-        return df.sort_values('startTime').reset_index(drop=True)
+        return df.sort_values('startTime').reset_index(drop=True).set_index('startTime')
