@@ -7,7 +7,7 @@ class MIDCleaner(Cleaner):
         fixed_datetimes_df = self.fix_datetimes(df)
         apx_df = self.take_only_apx_data(fixed_datetimes_df)
         self.check_only_one_row_per_start_time(apx_df)
-        reindexed_df = self.sort_and_reindex(fixed_datetimes_df)
+        reindexed_df = self.sort_and_reindex(apx_df)
         return reindexed_df
 
     def fix_datetimes(self, df):
@@ -16,9 +16,9 @@ class MIDCleaner(Cleaner):
         return df
 
     def take_only_apx_data(self, df):
-        return df[df['dataProvider'] != "APXMIDP"]
+        return df[df['dataProvider'] == "APXMIDP"]
 
-    def check_only_one_row_per_start_time(df):
+    def check_only_one_row_per_start_time(  self, df):
         for startTime, startTime_df in df.groupby('startTime'):
             num_rows = len(startTime_df)
             if num_rows != 1:
