@@ -46,8 +46,8 @@ def main():
     df = pd.DataFrame.from_records(raw_data)
 
     if save is not None:
-        elexon_saver = Saver(save, request_url)
-        elexon_saver.save(df)
+        saver = Saver(save, request_url)
+        saver.save(df)
 
 if __name__ == '__main__':
     main()

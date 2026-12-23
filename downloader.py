@@ -19,7 +19,8 @@ class Downloader:
         self.session.mount(self.BASE_URL, HTTPAdapter(max_retries=self.retry_policy))
 
     def __repr__(self):
-        return f'ElexonDownloader for {self.BASE_URL}'
+        class_name = type(self).__name__
+        return f'{class_name} for {self.BASE_URL}'
 
     def __enter__(self):
         return self
