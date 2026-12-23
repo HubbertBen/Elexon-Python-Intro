@@ -1,10 +1,22 @@
+from abc import ABC, abstractmethod
+from elexon_MID_dataframe import ElexonMIDDataFrame
 
-import pandas as pd
+class ElexonDataFrame(ABC):
+    def __init__(self, df):
+        self.df = df
 
-class ElexonDataFrame:
-    def __init__(self, request_url):
-        self.elexon_downloader = ElexonDownloader(request_url)
+    @abstractmethod
+    def clean():
+        pass
 
-    def get_dataframe(self, args = {}):
-        raw_data = self.elexon_downloader.get_data(args)
-        return pd.DataFrame.from_records(raw_data['data'])
+def create_dataframe(df, request_url):
+    types_dict = {
+        "datasets/MID":ElexonMIDDataFrame
+    }
+    cleaner = types_dict.get(request_url)
+    if cleaner is None:
+        raise UnsupportedEndpointError(f"The endpoint {request_url} is not supported.")
+    return cleaner(df)
+
+class UnsupportedEndpointError(Exception):
+    pass
