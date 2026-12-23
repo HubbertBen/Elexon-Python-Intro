@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 
-class ElexonSaver:
+class Saver:
     def __init__(self, output_dir, request_url):
         self.output_dir = Path(output_dir)
         self.request_url = request_url

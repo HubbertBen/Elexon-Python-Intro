@@ -4,8 +4,8 @@ import json
 
 import pandas as pd
 
-from elexon_downloader import ElexonDownloader
-from elexon_saver import ElexonSaver
+from downloader import Downloader
+from saver import Saver
 
 def parse_args():
     parser = argparse.ArgumentParser()
@@ -41,13 +41,13 @@ def main():
     args = parse_args()
     request_url, request_args, save = verify_and_return_args(args)
 
-    with ElexonDownloader() as downloader:
+    with Downloader() as downloader:
         raw_data = downloader.get_data(request_url, args=request_args)
     df = pd.DataFrame.from_records(raw_data)
 
     if save is not None:
-        elexon_saver = ElexonSaver(save, request_url)
-        elexon_saver.save(df)
+        saver = Saver(save, request_url)
+        saver.save(df)
 
 if __name__ == '__main__':
     main()
