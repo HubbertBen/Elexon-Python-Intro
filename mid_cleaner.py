@@ -17,10 +17,10 @@ class MIDCleaner(Cleaner):
         return copied_df
 
     def take_only_apx_data(self, df):
-        return df[df['dataProvider'] == "APXMIDP"]
+        return df[df['dataProvider'] == "APXMIDP"].drop('dataProvider', axis=1)
 
     def check_no_more_than_one_row_per_start_time(self, df):
-        duplicated_start_times = df['startTime'].loc[df['startTime'].duplicated()].unique()
+        duplicated_start_times = df['startTime'].loc[df['startTime'].duplicated()].unique().tolist()
         if len(duplicated_start_times) > 0:
             raise ValueError(f"For the start times {duplicated_start_times}, we saw more than one row when we were only expecting 1.")
 
