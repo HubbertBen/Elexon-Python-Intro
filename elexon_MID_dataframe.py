@@ -4,5 +4,5 @@ class ElexonMIDDataFrame(ElexonDataFrame):
     def __init__(self, df):
         super().__init__(df)
     
-    def clean():
+    def clean(self):
         pass

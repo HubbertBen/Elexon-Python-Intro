@@ -5,5 +5,5 @@ class ElexonDataFrame(ABC):
         self.df = df
 
     @abstractmethod
-    def clean():
+    def clean(self):
         pass
