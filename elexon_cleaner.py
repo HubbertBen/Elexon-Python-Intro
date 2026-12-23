@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-class ElexonDataFrame(ABC):
+class ElexonCleaner(ABC):
     @abstractmethod
     def clean(self, df):
         pass

@@ -1,9 +1,9 @@
-from elexon_dataframe import ElexonDataFrame
-from elexon_MID_dataframe import ElexonMIDDataFrame
+from elexon_cleaner import ElexonCleaner
+from elexon_MID_cleaner import ElexonMIDCleaner
 
-def create_dataframe(df, request_url):
+def create_cleaner(df, request_url):
     types_dict = {
-        "datasets/MID":ElexonMIDDataFrame
+        "datasets/MID":ElexonMIDCleaner
     }
     cleaner = types_dict.get(request_url)
     if cleaner is None:
