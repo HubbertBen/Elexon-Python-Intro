@@ -11,9 +11,10 @@ class MIDCleaner(Cleaner):
         return reindexed_df
 
     def fix_datetimes(self, df):
-        df['startTime'] = pd.to_datetime(df['startTime'])
-        df['settlementDate'] = pd.to_datetime(df['settlementDate']).dt.date
-        return df
+        copied_df = df.copy()
+        copied_df['startTime'] = pd.to_datetime(copied_df['startTime'])
+        copied_df['settlementDate'] = pd.to_datetime(copied_df['settlementDate']).dt.date
+        return copied_df
 
     def take_only_apx_data(self, df):
         return df[df['dataProvider'] == "APXMIDP"]
