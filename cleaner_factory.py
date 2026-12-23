@@ -1,8 +1,8 @@
-from elexon_mid_cleaner import ElexonMIDCleaner
+from mid_cleaner import MIDCleaner
 
 def create_cleaner(request_url):
     types_dict = {
-        "datasets/MID":ElexonMIDCleaner
+        "datasets/MID": MIDCleaner
     }
     cleaner_class = types_dict.get(request_url)
     if cleaner_class is None:

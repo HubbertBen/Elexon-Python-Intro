@@ -4,7 +4,7 @@ from urllib3.util import Retry
 
 from elexon_api_error import ElexonAPIError, retry_codes, create_error_message
 
-class ElexonDownloader:
+class Downloader:
     BASE_URL = 'https://data.elexon.co.uk/bmrs/api/v1/'
     retry_policy = Retry(
         total=5,

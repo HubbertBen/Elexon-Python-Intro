@@ -1,5 +1,5 @@
-from elexon_cleaner import ElexonCleaner
+from cleaner import Cleaner
 
-class ElexonMIDCleaner(ElexonCleaner):
+class MIDCleaner(Cleaner):
     def clean(self, df):
         pass
