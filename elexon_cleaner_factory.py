@@ -1,5 +1,5 @@
 from elexon_cleaner import ElexonCleaner
-from elexon_MID_cleaner import ElexonMIDCleaner
+from elexon_mid_cleaner import ElexonMIDCleaner
 
 def create_cleaner(df, request_url):
     types_dict = {
